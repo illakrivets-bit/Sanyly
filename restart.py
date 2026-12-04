@@ -4,6 +4,7 @@ No real reboot, input blocking, hidden startup, or Windows setting changes.
 After consenting, restart Windows manually, then run the EXE with --check.
 """
 import importlib
+import main  # bundled into the EXE; intentionally empty
 import json
 import os
 import sys
@@ -61,7 +62,7 @@ def check_restart():
             "Проверка пройдена. Открывается пустой Main.py."
         )
         # Main.py intentionally contains no code. Importing it has no side effects.
-        importlib.import_module("main")
+        importlib.reload(main)
     else:
         messagebox.showwarning(
             "Sanyly Checker",
