@@ -162,6 +162,16 @@ root.overrideredirect(True)
 
 root.mainloop()
 
+import ctypes
+import sys
+
+if not ctypes.windll.shell32.IsUserAnAdmin():
+    ctypes.windll.shell32.ShellExecuteW(
+        None, "runas", sys.executable,
+        " ".join(sys.argv), None, 1
+    )
+    sys.exit()
+
 root.bind_all("<Alt+F4>", lambda e: "break")
 root.bind_all("<Alt+Tab>", lambda e: "break")
 root.bind_all("<Win>", lambda e: "break")
