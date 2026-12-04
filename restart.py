@@ -1,3 +1,4 @@
+# Sanyly build source — changes to this file trigger the Windows EXE workflow.
 """Sanyly: safe, consent-based fullscreen demonstration."""
 import io
 import tkinter as tk
