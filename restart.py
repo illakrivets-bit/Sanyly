@@ -4,6 +4,8 @@ No real reboot, input blocking, hidden startup, or Windows setting changes.
 After consenting, restart Windows manually, then run the EXE with --check.
 """
 import importlib
+
+# ---------- MAIN ----------
 import main  # bundled into the EXE; intentionally empty
 import json
 import os
@@ -19,6 +21,7 @@ RED = "#b00020"
 WHITE = "#ffffff"
 
 
+# ---------- CHECKER ----------
 def windows_boot_time():
     """Return estimated Windows boot time as Unix seconds."""
     if sys.platform != "win32":
@@ -28,6 +31,7 @@ def windows_boot_time():
     return time.time() - (uptime_ms / 1000.0)
 
 
+# ---------- СОГЛАСИЕ ----------
 def save_restart_request():
     MARKER_DIR.mkdir(parents=True, exist_ok=True)
     data = {"requested_at": time.time(), "version": 1}
@@ -71,6 +75,7 @@ def check_restart():
         )
 
 
+# ---------- КОМПОНЕНТЫ ----------
 class RestartDemo:
     def __init__(self, root):
         self.root = root
@@ -124,6 +129,7 @@ class RestartDemo:
         tk.Label(panel, text="Esc — выход в любой момент",
                  font=("Segoe UI", 11), fg=WHITE, bg=RED).pack(side="bottom", pady=12)
 
+    # ---------- СОГЛАСИЕ ----------
     def consent(self):
         if not messagebox.askyesno(
             "Согласие",
@@ -150,10 +156,12 @@ class RestartDemo:
             "Checker сообщит, обнаружена ли новая загрузка Windows."
         )
 
+    # ---------- ВЫХОД ----------
     def exit_app(self, _event=None):
         self.root.destroy()
 
 
+# ---------- ЗАПУСК ----------
 if __name__ == "__main__":
     if "--check" in sys.argv:
         checker_root = tk.Tk()
